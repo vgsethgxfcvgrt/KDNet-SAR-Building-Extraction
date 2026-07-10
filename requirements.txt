@@ -1,0 +1,13 @@
+﻿torch
+torchvision
+pytorch-lightning
+numpy
+opencv-python
+albumentations
+matplotlib
+Pillow
+scipy
+timm
+einops
+addict
+mamba-ssm

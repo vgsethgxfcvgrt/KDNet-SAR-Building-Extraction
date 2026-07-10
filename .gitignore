@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Training outputs
+lightning_logs/
+model_weights/
+checkpoints/
+weights/
+runs/
+logs/
+wandb/
+*.ckpt
+*.pth
+*.pt
+*.onnx
+
+# Datasets and generated artifacts
+/data/
+/datasets/
+outputs/
+results/
+*.npy
+*.npz
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
