@@ -55,7 +55,26 @@ Run training with:
 ```bash
 train_supervision.py 
 ```
+## Data Preparation
 
+The MDAS dataset should be organized as follows:
+
+```text
+data/
+└── aug/
+    ├── train/
+    │   ├── images/
+    │   ├── features/
+    │   └── labels/
+    │
+    └── val/
+        ├── images/
+        ├── features/
+        └── labels/
+```
+Each sample is stored as a .npy file. The input patch size is 128 × 128 pixels. All channels are normalized using per-channel z-score normalization.
+
+The MDAS dataset is not redistributed in this repository. 
 
 ## License
 
