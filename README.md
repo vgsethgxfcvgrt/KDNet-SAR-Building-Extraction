@@ -56,7 +56,6 @@ Run training with:
 train_supervision.py 
 ```
 
-Training logs are written to `lightning_logs/`, and model checkpoints are written to the configured `weights_path`. 
 
 ## Data Preparation
 The MDAS dataset should be organized as follows:
