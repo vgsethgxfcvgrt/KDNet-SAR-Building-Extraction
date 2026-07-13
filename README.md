@@ -1,6 +1,8 @@
-﻿# Remote Sensing Semantic Segmentation
+﻿# KDNet-SAR-Building-Extraction
 
-This repository contains PyTorch Lightning code for remote sensing semantic segmentation experiments. It includes dataset loaders, segmentation models, loss functions, training configuration files, and patch-splitting utilities.
+This repository provides the implementation of **KDNet**, a lightweight knowledge-driven network for SAR-based urban building extraction.
+
+KDNet integrates SAR observations with physically interpretable knowledge features, including DSM, slope, curvature, and NDPI. The model adopts a dual-branch lightweight encoder structure and an adaptive gated fusion module to improve building extraction from SAR imagery.
 
 ## Project Structure
 
@@ -13,22 +15,36 @@ tools/                  Metrics, config loading, and preprocessing utilities
 train_supervision.py    Main training entry point
 ```
 
-## Supported Components
+## Main Model
 
-- Models including UNetFormer, FTUNetFormer, DCSwin, BANet, ABCNet, A2FPN, MANet, PyramidMamba, and KDNet variants.
-- Dataset utilities for AugDataset, LoveDA, Potsdam, Vaihingen, and UAVID-style data.
-- Common segmentation metrics including mIoU, F1, and OA.
-- Patch split and mask conversion tools for remote sensing datasets.
+The KDNet model is implemented in: geoseg/models/kdnet.py
+
+The expected input consists of SAR observations and knowledge features:
+
+SAR channels:
+0: HH
+1: HV
+
+Knowledge channels:
+2: DSM
+3: Slope
+4: Curvature
+5: NDPI
 
 ## Installation
 
-Create a Python environment, then install the dependencies:
+The experiments were implemented using PyTorch.
+Recommended environment:
+Python >= 3.8
+PyTorch 1.12.0
+CUDA 11.6
+
+Then install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Install the PyTorch build that matches your CUDA version from the official PyTorch instructions if needed.
 
 ## Usage
 
@@ -37,12 +53,24 @@ Edit a config file under `config/aug/` so that dataset paths, GPU IDs, batch siz
 Run training with:
 
 ```bash
-python train_supervision.py -c config/aug/unetformer.py
+train_supervision.py 
 ```
 
-Training logs are written to `lightning_logs/`, and model checkpoints are written to the configured `weights_path`. These generated outputs are ignored by Git.
+Training logs are written to `lightning_logs/`, and model checkpoints are written to the configured `weights_path`. 
 
-## Data
+## Data Preparation
+The MDAS dataset should be organized as follows:
+data/
+└── aug/
+    ├── train/
+    │   ├── images/
+    │   ├── features/
+    │   └── labels/
+    │
+    └── val/
+        ├── images/
+        ├── features/
+        └── labels/
 
 This repository does not include datasets or trained weights. Place datasets outside the repository or under an ignored `data/` directory, then update the config file paths accordingly.
 
