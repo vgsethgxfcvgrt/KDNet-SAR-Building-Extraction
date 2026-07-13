@@ -12,6 +12,7 @@ geoseg/datasets/        Dataset loaders and data augmentation
 geoseg/losses/          Segmentation loss functions
 geoseg/models/          Segmentation network implementations
 tools/                  Metrics, config loading, and preprocessing utilities
+data/                   Data
 train_supervision.py    Main training entry point
 ```
 
