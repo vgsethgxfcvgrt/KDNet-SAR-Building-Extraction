@@ -40,4 +40,6 @@ results/
 .idea/
 .DS_Store
 Thumbs.db
-
+# Include the prepared release dataset in this repository
+!/data/
+!/data/**
