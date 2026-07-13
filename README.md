@@ -57,25 +57,6 @@ train_supervision.py
 ```
 
 
-## Data Preparation
-The MDAS dataset should be organized as follows:
-
-```text
-data/
-└── aug/
-    ├── train/
-    │   ├── images/
-    │   ├── features/
-    │   └── labels/
-    │
-    └── val/
-        ├── images/
-        ├── features/
-        └── labels/
-```
-
-This repository does not include datasets or trained weights. Place datasets outside the repository or under an ignored `data/` directory, then update the config file paths accordingly.
-
 ## License
 
 This project is released under the MIT License. See `LICENSE` for details.
